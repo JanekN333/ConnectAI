@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infolinia - ConnectAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1e3a8a;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #1e3a8a;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-menu a:hover {
+            color: #3b82f6;
+        }
+        .cta-button {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #475569;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Service Card */
+        .service-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        .service-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 80px rgba(59, 130, 246, 0.2);
+        }
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-right: 1.5rem;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .service-title-container h3 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #059669;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(34, 197, 94, 0.1));
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .service-description {
+            color: #475569;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .service-features {
+            margin-bottom: 2rem;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+        .feature-icon {
+            color: #059669;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        .feature-text {
+            color: #475569;
+            line-height: 1.6;
+        }
+        .service-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #1d4ed8;
+            padding: 1rem 2rem;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+        /* Benefits Section */
+        .benefits-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: white;
+        }
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .benefit-card p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+        .footer-section a:hover {
+            color: white;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .service-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .service-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            .service-actions {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .service-card, .benefit-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ConnectAI</a>
+            <div class="nav-center">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="chatbot.html">Chatbot</a></li>
+                    <li><a href="infolinia.html">Infolinia</a></li>
+                    <li><a href="index.html#o-nas">O Nas</a></li>
+                    <li><a href="index.html#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <a href="https://calendly.com/jan-connectai/30min?month=2025-08&date=2025-08-29" class="cta-button" target="_blank">Skontaktuj się</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>📞 Inteligentna Infolinia AI</h1>
+            <p>Twoja recepcjonistka dostępna 24/7! Nie przegap żadnego klienta dzięki naszej zaawansowanej Infolinii AI, która rozmawia w ponad 20 językach i umawia wizyty jak prawdziwy pracownik.</p>
+        </div>
+    </section>
+
+    <!-- Service Section -->
+    <section class="service-section">
+        <div class="service-container">
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">📞</div>
+                    <div class="service-title-container">
+                        <h3>Inteligentna Infolinia AI</h3>
+                        <div class="service-price">Od 1000zł</div>
+                    </div>
+                </div>
+                
+                <div class="service-description">
+                    🌐 <strong>Inteligentna Infolinia AI – Twoja recepcjonistka dostępna 24/7</strong><br><br>
+                    Nie przegap żadnego klienta! Nasza Infolinia AI odbiera telefony o każdej porze dnia i nocy, rozmawia w <strong>ponad 20 językach</strong>, umawia wizyty i udziela podstawowych informacji – jak prawdziwy pracownik.
+                </div>
+
+                <div class="service-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Odbiera połączenia zawsze, lub gdy nikt inny nie może – np. po 3 sygnałach, gdy recepcjonistka jest zajęta</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Profesjonalna obsługa klientów bez przerw i zmęczenia</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Idealne wsparcie dla biur, hoteli, klinik czy firm usługowych</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Każdą infolinię robimy pod indywidualne potrzeby twojej firmy</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Ustalamy nawet najmniejsze szczegóły jak głos czy szybkość mówienia recepcjonistki</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👉</span>
+                        <span class="feature-text">Prowadzimy stałe wsparcie i wprowadzamy zmiany gdy tylko tego chcesz</span>
+                    </div>
+                </div>
+
+                <p style="color: #475569; margin-bottom: 2rem; font-style: italic;">
+                    Dzięki Inteligentnej Infolinii AI Twoi klienci zawsze usłyszą miły głos, otrzymają odpowiedź i poczują, że są w dobrych rękach.
+                </p>
+
+                <div class="service-actions">
+                    <a href="https://calendly.com/jan-connectai/30min?month=2025-08&date=2025-08-29" class="btn-primary" target="_blank">
+                        🚀 Zamów Infolinię AI
+                    </a>
+                    <a href="https://calendly.com/jan-connectai/30min?month=2025-08&date=2025-08-29" class="btn-secondary" target="_blank">
+                        📞 Bezpłatna Konsultacja
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <h2 class="section-title">Dlaczego Infolinia AI?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🌍</span>
+                    <h3>20+ Języków</h3>
+                    <p>Obsługa klientów w ponad 20 językach świata. Twoja firma stanie się globalnie dostępna.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">⏰</span>
+                    <h3>24/7 Dostępność</h3>
+                    <p>Nigdy więcej przegapionych połączeń. AI pracuje bez przerw, świąt i urlopów.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💎</span>
+                    <h3>Personalizacja</h3>
+                    <p>Każda infolinia dostosowana do Twojej branży, głosu marki i specyficznych potrzeb.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📈</span>
+                    <h3>Zwiększ Sprzedaż</h3>
+                    <p>Więcej odebranych połączeń = więcej potencjalnych klientów i wyższa konwersja.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h3>Oszczędność Kosztów</h3>
+                    <p>Jedna inwestycja zamiast kosztów stałych na dodatkowych recepcjonistów.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3>Profesjonalizm</h3>
+                    <p>Zawsze uprzejma, cierpliwa obsługa bez stresu czy złego nastroju.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>ConnectAI</h3>
+                    <p>Lider w automatyzacji procesów biznesowych z wykorzystaniem sztucznej inteligencji.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontakt</h3>
+                    <p>Email: jan.connectai@gmail.com</p>
+                    <p>Telefon: +48 513 426 800</p>
+                    <p>Adres: ul. Grzybowska 6, Warszawa</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Usługi</h3>
+                    <p><a href="index.html#uslugi">Automatyzacja Procesów</a></p>
+                    <p><a href="chatbot.html">Chatboty AI</a></p>
+                    <p><a href="infolinia.html">Infolinia AI</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ConnectAI. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+        <!-- Retell AI Chat Widget -->
+    <script
+      id="retell-widget"
+      src="https://dashboard.retellai.com/retell-widget.js"
+      type="module"
+      data-public-key="key_7f93c1fdb0f8e3f2cdffbfa2434b"
+      data-agent-id="agent_1bd0da666592867c800581a1b8"
+      data-agent-version="YOUR_RETELL_CHAT_AGENT_VERSION"
+      data-title="Katarzyna z ConnectAI"
+      data-logo-url="https://chatgpt.com/s/m_68b1caf5d59c8191b9f7b63ecd54584a"
+      data-color="#3b82f6"
+    ></script>
+</body>
+</html>
